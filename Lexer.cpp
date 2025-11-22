@@ -1,5 +1,4 @@
 #include "Lexer.hpp"
-#include <iostream>
 
 enum class State{
     Q0,
@@ -56,7 +55,6 @@ Token Lexer::nextToken(){
             }else if(currentChar == '/'){
                 state = State::COMMENT_Q1;
                 currentChar = in.get();
-                
             }else if(currentChar == '*'){
                 text+= static_cast<char>(currentChar);
                 currentChar = in.get();
@@ -108,8 +106,7 @@ Token Lexer::nextToken(){
             }else{
                
                 char ch = static_cast<char>(currentChar);
-                std::cerr << "Lexer error: Invalid character '" << ch << "' at line " << lineNumber << std::endl;
-                text = std::string(1, ch);
+                throw Errores( "Invalid character", lineNumber, text+=ch);
                 currentChar = in.get();
                 return Token::ERROR;
             }
@@ -121,8 +118,13 @@ Token Lexer::nextToken(){
                     text+= static_cast<char>(currentChar);
                     currentChar = in.get();
                     state = State::NUMBER_Q1;
-                }else{
+                }else if(std::stoi(text)){
                     return Token::NUMBER;
+                }else{
+                    char ch = static_cast<char>(currentChar);
+                    throw Errores( "Invalid number format ", lineNumber, text+=ch);
+                    currentChar = in.get();
+                    return Token::ERROR;
                 }
             break;
         case State::IDENTIFIER_Q1:
@@ -224,9 +226,10 @@ Token Lexer::nextToken(){
                     currentChar = in.get();
                     return Token::AND;
                 }else{
-                    std::cerr << "Lexer error: Expected '&' after '&' at line " << lineNumber << std::endl;
-                    text = "&";
-                    return Token::ERROR;
+                    char ch = static_cast<char>(currentChar);
+                throw Errores( "Expected '&' after '&' at line", lineNumber, text+=ch);
+                currentChar = in.get();
+                return Token::ERROR;
                 }
             break;
             case State::OR_Q1:
@@ -235,8 +238,9 @@ Token Lexer::nextToken(){
                     currentChar = in.get();
                     return Token::OR;
                 }else{
-                    std::cerr << "Lexer error: Expected '|' after '|' at line " << lineNumber << std::endl;
-                    text = "|";
+                    char ch = static_cast<char>(currentChar);
+                    throw Errores( "Expected '|' after '|' at line", lineNumber, text+=ch);
+                    currentChar = in.get();
                     return Token::ERROR;
                 }
             break;

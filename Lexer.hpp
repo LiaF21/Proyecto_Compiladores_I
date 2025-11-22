@@ -1,5 +1,7 @@
 #include<istream>
+#include<iostream>
 #include <string>
+#include "Errores.cpp"
 
 enum class Token {
     END_OF_FILE,

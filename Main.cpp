@@ -18,20 +18,17 @@ int main(int argc, char *argv[]){
     std::unique_ptr<Lexer> lexer;
     try{
         lexer = std::make_unique<Lexer>(in);
-
         Token token = lexer->nextToken();
         while(token != Token::END_OF_FILE){
             std::cout << "Token: " << Lexer::TokenToString(token) << "    Lexema: " << lexer->getText() << "    Line: " << lexer->getLineNumber() << std::endl;
             token = lexer->nextToken();
         }
+    }
+    catch(const Errores& e){
+        std::cerr << e.what() << "\n";
+        return 2; 
     }catch(const std::exception &e){
         std::cerr << "Runtime error: " << e.what();
-        if(lexer) std::cerr << " at line " << lexer->getLineNumber();
-        std::cerr << std::endl;
-        in.close();
-        return 1;
-    }catch(...){
-        std::cerr << "Unknown runtime error";
         if(lexer) std::cerr << " at line " << lexer->getLineNumber();
         std::cerr << std::endl;
         in.close();

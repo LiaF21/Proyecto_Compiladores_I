@@ -10,7 +10,7 @@ COMMENT "//"
 {SIGN}?{NUM} return NUMBER;
 {ID} return IDENTIFIER; 
 
- "+"  return ADD;
+"+"  return ADD;
 "-"  return SUBS;
 "*"  return MULT;
 "/"  return DIV;
