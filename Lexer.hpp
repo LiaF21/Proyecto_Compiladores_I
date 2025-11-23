@@ -27,9 +27,11 @@ enum class Token {
     SUBS,
     MULT,
     DIV,
+    MODULE,
     OBRACKET,
     CBRACKET,
     INT,
+    COMMA,
     POINTCOMMA,
     ERROR,
 };

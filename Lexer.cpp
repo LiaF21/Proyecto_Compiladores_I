@@ -55,6 +55,10 @@ Token Lexer::nextToken(){
             }else if(currentChar == '/'){
                 state = State::COMMENT_Q1;
                 currentChar = in.get();
+            }else if(currentChar == '%'){
+                text+= static_cast<char>(currentChar);
+                currentChar = in.get();
+                return Token::MODULE;
             }else if(currentChar == '*'){
                 text+= static_cast<char>(currentChar);
                 currentChar = in.get();
@@ -63,6 +67,10 @@ Token Lexer::nextToken(){
                 text+= static_cast<char>(currentChar);
                 currentChar = in.get();
                 return Token::POINTCOMMA;
+            }else if(currentChar == ','){
+                text+= static_cast<char>(currentChar);
+                currentChar = in.get();
+                return Token::COMMA;
             }else if(currentChar == '{'){
                 text+= static_cast<char>(currentChar);
                 currentChar = in.get();
