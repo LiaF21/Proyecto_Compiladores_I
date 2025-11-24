@@ -15,6 +15,8 @@ endif()
 set(SOURCES
   Main.cpp
   Lexer.cpp
+  parser.cpp
+  Errores.cpp
 )
 
 add_executable(lexer ${SOURCES})

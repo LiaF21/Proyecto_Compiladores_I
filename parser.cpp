@@ -7,6 +7,7 @@ public:
     }
 
     void parse() {
+        std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         program();
         if (CurrentToken != Token::END_OF_FILE) {
             throw std::runtime_error("Unexpected token after end of expression");
@@ -25,6 +26,7 @@ private:
             CurrentToken = lex.nextToken();
             varDecl();
         }else if(CurrentToken == Token::IDENTIFIER){
+            CurrentToken = lex.nextToken();
             assignment();
         }   else if (CurrentToken == Token::IF) {
             CurrentToken = lex.nextToken();
@@ -32,18 +34,21 @@ private:
         }   else if (CurrentToken == Token::WHILE) {
             CurrentToken = lex.nextToken();
             whileStmt();
-    }   else if (CurrentToken == Token::PRINT) {
+        }else if (CurrentToken == Token::PRINT) {
             CurrentToken = lex.nextToken();
             printStmt();
         }else if(CurrentToken == Token::OBRACKET){
+            CurrentToken = lex.nextToken();
             block();
-        }else{
+        }else{;
             throw Errores("Unexpected token in statement",lex.getLineNumber(),lex.getText());
         }
     }
     void varDecl(){
+        std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         if(CurrentToken ==  Token::IDENTIFIER){
             CurrentToken = lex.nextToken();
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             if(CurrentToken == Token::ASSIGN){
                 assignment();
             }else if(CurrentToken == Token::POINTCOMMA){
@@ -56,10 +61,10 @@ private:
         }
     }
     void assignment(){
-        
             if(CurrentToken == Token::ASSIGN){
                 CurrentToken = lex.nextToken();
                 expression();
+                std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
                 if(CurrentToken == Token::POINTCOMMA){
                     CurrentToken = lex.nextToken();
                 }else{
@@ -70,13 +75,16 @@ private:
             }
     }
     void ifStmt(){
+        std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         if(CurrentToken == Token::OPAREN){
             CurrentToken = lex.nextToken();
             expression();
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             if (CurrentToken == Token::CPAREN)
             {
                 CurrentToken = lex.nextToken();
                 statement();
+                std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
                 if(CurrentToken == Token::ELSE){
                     CurrentToken = lex.nextToken();
                     statement();
@@ -90,8 +98,11 @@ private:
         }
     }
     void whileStmt(){
+        std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         if(CurrentToken == Token::OPAREN){
+            CurrentToken = lex.nextToken();
             expression();
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             if (CurrentToken == Token::CPAREN)
             {
                 CurrentToken = lex.nextToken();
@@ -106,11 +117,14 @@ private:
         }
     }
     void printStmt(){
+        std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         if(CurrentToken == Token::OPAREN){
             CurrentToken = lex.nextToken(); 
             expression();
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             if(CurrentToken == Token::CPAREN){
                 CurrentToken = lex.nextToken(); 
+                std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
                 if(CurrentToken == Token::POINTCOMMA){
                     CurrentToken = lex.nextToken();
                 }else{
@@ -124,10 +138,10 @@ private:
         }
     }
     void block(){
-            CurrentToken = lex.nextToken();
             while(CurrentToken != Token::CBRACKET && CurrentToken != Token::END_OF_FILE){
                 statement();
             }
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             if(CurrentToken == Token::CBRACKET){
                 CurrentToken = lex.nextToken();
             }else{
@@ -140,6 +154,7 @@ private:
     void logicalOr(){
         logicalAnd();
         while(CurrentToken == Token::OR){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             logicalAnd();
         }
@@ -147,6 +162,7 @@ private:
     void logicalAnd(){
         equality();
         while(CurrentToken == Token::AND){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             equality();
         }
@@ -154,6 +170,7 @@ private:
     void equality(){
         comparison();
         while(CurrentToken == Token::EQUAL || CurrentToken == Token::NOTEQUAL){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             comparison();
         }
@@ -161,6 +178,7 @@ private:
     void comparison(){
         term();
         while(CurrentToken == Token::GREATER || CurrentToken == Token::LESS || CurrentToken == Token::GREATEREQUAL || CurrentToken == Token::LESSEQUAL){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             term();
         }
@@ -168,6 +186,7 @@ private:
     void term(){
         factor();
         while(CurrentToken == Token::ADD || CurrentToken == Token::SUBS){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             factor();
         }
@@ -175,15 +194,19 @@ private:
     void factor(){
         unary();
         while(CurrentToken == Token::MULT || CurrentToken == Token::DIV || CurrentToken == Token::MODULE){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             unary();
         }
     }
     void unary(){
+        std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         if(CurrentToken == Token::NOT){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             unary();
         }else if(CurrentToken == Token::SUBS){
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             CurrentToken = lex.nextToken();
             unary();
         }else{
@@ -198,6 +221,7 @@ private:
         }else if(CurrentToken == Token::OPAREN){
             CurrentToken = lex.nextToken(); 
             expression();
+            std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
             if(CurrentToken == Token::CPAREN){
                 CurrentToken = lex.nextToken(); 
             }else{

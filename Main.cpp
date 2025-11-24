@@ -1,6 +1,6 @@
 #include<iostream>
 #include<fstream>
-#include "Lexer.hpp"
+#include "parser.cpp"
 #include <memory>
 
 int main(int argc, char *argv[]){
@@ -18,11 +18,8 @@ int main(int argc, char *argv[]){
     std::unique_ptr<Lexer> lexer;
     try{
         lexer = std::make_unique<Lexer>(in);
-        Token token = lexer->nextToken();
-        while(token != Token::END_OF_FILE){
-            std::cout << "Token: " << Lexer::TokenToString(token) << "    Lexema: " << lexer->getText() << "    Line: " << lexer->getLineNumber() << std::endl;
-            token = lexer->nextToken();
-        }
+        Parser parser(*lexer);
+        parser.parse();
     }
     catch(const Errores& e){
         std::cerr << e.what() << "\n";

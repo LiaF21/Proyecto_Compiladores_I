@@ -115,8 +115,6 @@ Token Lexer::nextToken(){
                
                 char ch = static_cast<char>(currentChar);
                 throw Errores( "Invalid character", lineNumber, text+=ch);
-                currentChar = in.get();
-                return Token::ERROR;
             }
             break;
         case State::END_OF_FILE_Q1:
@@ -126,7 +124,7 @@ Token Lexer::nextToken(){
                     text+= static_cast<char>(currentChar);
                     currentChar = in.get();
                     state = State::NUMBER_Q1;
-                }else if(std::stoi(text)){
+                }else if(std::stoi(text) || text == "0"){
                     return Token::NUMBER;
                 }else{
                     char ch = static_cast<char>(currentChar);
@@ -236,8 +234,6 @@ Token Lexer::nextToken(){
                 }else{
                     char ch = static_cast<char>(currentChar);
                 throw Errores( "Expected '&' after '&' at line", lineNumber, text+=ch);
-                currentChar = in.get();
-                return Token::ERROR;
                 }
             break;
             case State::OR_Q1:

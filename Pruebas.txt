@@ -1,0 +1,19 @@
+// Imprime los primeros n números de Fibonacci 
+int n = 10; 
+int a = 0; 
+int b = 1; 
+int i = 0; 
+while (i < n) 
+   print(a); 
+int temp = a + b; 
+
+// Verifica si un número es primo 
+int n = 17; 
+int esPrimo = 1; 
+int i = 2;  
+if (esPrimo) 
+   print(1);  // Es primo 
+else 
+   print(0);  // No es primo 
+   
+   
