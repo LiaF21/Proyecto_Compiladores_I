@@ -7,6 +7,7 @@ enum class Token {
     END_OF_FILE,
     NUMBER,
     IDENTIFIER,
+    BRACKET_IDENT,
     IF,
     WHILE,
     ELSE,

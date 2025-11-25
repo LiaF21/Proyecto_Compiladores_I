@@ -10,7 +10,7 @@ public:
         std::cout <<lex.TokenToString(CurrentToken)<<std::endl;
         program();
         if (CurrentToken != Token::END_OF_FILE) {
-            throw std::runtime_error("Unexpected token after end of expression");
+            throw Errores("Unexpected token after end of expression",lex.getLineNumber(),lex.getText());
         }
     }
 private:

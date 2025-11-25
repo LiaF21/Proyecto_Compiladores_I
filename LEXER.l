@@ -4,12 +4,13 @@ SIGN  -
 COMMENT "//"
 
 %%
-  COMMENT.*  /* ignore */     
+  COMMENT.*  /* ignore */ 
+  \/\*.*\*\/ /*ignore*/  
  [ \t] /*ignore*/ 
 
 {SIGN}?{NUM} return NUMBER;
 {ID} return IDENTIFIER; 
-
+"[".*"]" return IDENTIFIER;
 "+"  return ADD;
 "-"  return SUBS;
 "*"  return MULT;

@@ -4,7 +4,7 @@
 
 class Errores : public std::runtime_error {
 public:
-    Errores(const std::string& mensaje, int linea, const std::string& lexema=""): std::runtime_error(mensaje),Linea(linea), Lexema(lexema) {}
+    Errores(const std::string& mensaje, int linea, const std::string& lexema=""): std::runtime_error(Enviarmensaje(mensaje,linea,lexema)),Linea(linea), Lexema(lexema) {}
 private:
 int Linea;
 std::string Lexema;

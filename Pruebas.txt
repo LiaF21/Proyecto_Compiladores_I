@@ -1,5 +1,5 @@
 // Imprime los primeros n números de Fibonacci 
-int n = 10; 
+int n = 10;
 int a = 0; 
 int b = 1; 
 int i = 0; 
@@ -11,7 +11,7 @@ int temp = a + b;
 int n = 17; 
 int esPrimo = 1; 
 int i = 2;  
-if (esPrimo) 
+if (esPrimo && esPrimo) 
    print(1);  // Es primo 
 else 
    print(0);  // No es primo 

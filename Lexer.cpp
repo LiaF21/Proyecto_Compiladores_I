@@ -7,6 +7,8 @@ enum class State{
     IDENTIFIER_Q1,
     IDENTIFIER_Q2,
     IDENTIFIER_Q3,
+    BRACKET_IDENT_Q1,
+    BRACKET_IDENT_Q2,
     SPACES_Q1,
     EQUALSING_Q1,
     GREATER_Q1,
@@ -14,7 +16,9 @@ enum class State{
     NOT_Q1,
     AND_Q1,
     OR_Q1,
-    COMMENT_Q1
+    COMMENT_Q1,
+    MULTILINE_Q1,
+    MULTILINE_Q2
 };
 
 Token Lexer::nextToken(){
@@ -37,6 +41,10 @@ Token Lexer::nextToken(){
                 text+= static_cast<char>(currentChar);
                 currentChar = in.get();
                 state = State::IDENTIFIER_Q1;
+            }else if(currentChar == '['){
+                text+= static_cast<char>(currentChar);
+                currentChar = in.get();
+                state = State::BRACKET_IDENT_Q1;
             }else if(currentChar == ' ' || currentChar =='\t'){
                 currentChar = in.get();
                 state = State::SPACES_Q1;
@@ -248,6 +256,20 @@ Token Lexer::nextToken(){
                     return Token::ERROR;
                 }
             break;
+            case State::BRACKET_IDENT_Q1:
+                while(currentChar!= ']' && currentChar != EOF && currentChar!= '\n'){
+                    text+= static_cast<char>(currentChar);
+                    currentChar = in.get();
+                }
+                if(currentChar == ']'){
+                    text+= static_cast<char>(currentChar);
+                    currentChar = in.get();
+                    return Token::BRACKET_IDENT;
+                }else if(currentChar == '\n'){
+                    throw Errores( "Bracket identifier should be in one line", lineNumber, text);
+                }else{
+                    throw Errores( "Expected ']' at Bracket identifier end at line", lineNumber, text);
+                }
             case State::COMMENT_Q1:
                 if(currentChar == '/'){
                     while(currentChar != EOF && currentChar != '\n'){
@@ -260,11 +282,30 @@ Token Lexer::nextToken(){
                         currentChar = EOF;
                     }
                     state = State::Q0;
+                }else if(currentChar == '*'){
+                    currentChar = in.get();
+                    state = State::MULTILINE_Q1;
                 }else{
                     text+= '/';
                     return Token::DIV;
                 }
                 break;
+            case State::MULTILINE_Q1:
+                while(currentChar != EOF && currentChar != '*'){
+                    currentChar = in.get();
+                }
+                if(currentChar == '*'){
+                    currentChar = in.get();
+                    state = State::MULTILINE_Q2;
+                }
+            case State::MULTILINE_Q2:
+                if(currentChar == '/'){
+                    currentChar= in.get();
+                    state = State::Q0;
+                }else{
+                    currentChar = in.get();
+                    state = State::MULTILINE_Q1;
+                }
         default:
             break;
         }

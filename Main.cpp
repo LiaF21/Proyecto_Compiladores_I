@@ -14,12 +14,14 @@ int main(int argc, char *argv[]){
         std::cerr << "Cannot Open File\n";
         return 1;
     }
-    
-    std::unique_ptr<Lexer> lexer;
+    Lexer *lexer = new Lexer(in);
+    Token Ct = lexer->nextToken();
     try{
-        lexer = std::make_unique<Lexer>(in);
-        Parser parser(*lexer);
-        parser.parse();
+
+        while( Ct!= Token::END_OF_FILE){
+            std::cout << lexer->TokenToString(Ct) <<std::endl;
+            lexer->nextToken();
+        }
     }
     catch(const Errores& e){
         std::cerr << e.what() << "\n";
